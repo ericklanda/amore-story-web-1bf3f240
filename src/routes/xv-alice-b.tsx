@@ -794,7 +794,7 @@ function Rsvp() {
       (form.message ? `\nMensaje: ${form.message}` : "");
     const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
-    // Save first so leaving the page for WhatsApp can't cancel the save.
+    // Open WhatsApp only after the RSVP is safely stored.
     try {
       await submit({
         data: {
@@ -806,13 +806,13 @@ function Rsvp() {
         },
       });
       setSubmitted(true);
+      window.location.href = wa;
     } catch (err) {
       console.error(err);
-      toast.error(L("No pudimos guardar tu confirmación, pero te enviamos a WhatsApp.", "We couldn't save your RSVP, but we're sending you to WhatsApp."));
+      toast.error(L("No pudimos guardar tu confirmación. Intenta de nuevo.", "We couldn't save your RSVP. Please try again."));
     } finally {
       setSubmitting(false);
     }
-    window.location.href = wa;
   };
 
   return (

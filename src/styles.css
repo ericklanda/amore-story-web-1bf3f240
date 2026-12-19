@@ -417,8 +417,8 @@
   background-size: 100% 100%, 100% 100%, 320px 320px, 320px 320px;
   background-attachment: fixed;
 }
-/* Let the silk show through page sections */
-.silk-bg > * { position: relative; z-index: 1; }
+/* Let the silk show through content without overriding fixed controls or the splash. */
+.silk-bg > section { position: relative; z-index: 1; }
 .silk-bg section.bg-background,
 .silk-bg [class~="bg-background"] {
   background-color: transparent !important;

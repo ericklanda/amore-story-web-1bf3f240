@@ -834,7 +834,7 @@ function Rsvp() {
     const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     const stored = [going ? `[Transporte: ${form.transport === "yes" ? "Sí" : "No"}]` : "", note].filter(Boolean).join(" ");
 
-    // Guardar primero, para que salir a WhatsApp no corte el guardado.
+    // Abrir WhatsApp solo cuando la confirmación ya quedó guardada.
     try {
       await submit({
         data: {
@@ -846,13 +846,13 @@ function Rsvp() {
         },
       });
       setSubmitted(true);
+      window.location.href = wa;
     } catch (err) {
       console.error(err);
-      toast.error("No pudimos guardar tu confirmación, pero te enviamos a WhatsApp.");
+      toast.error("No pudimos guardar tu confirmación. Intenta de nuevo.");
     } finally {
       setSubmitting(false);
     }
-    window.location.href = wa;
   };
 
   return (

@@ -738,6 +738,7 @@ function Rsvp({ inv }: { inv: PublicInvitationDTO }) {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="w-full bg-transparent border-b border-border focus:border-primary outline-none py-2"
+                  suppressHydrationWarning
                 />
               </RsvpField>
               <RsvpField label="¿Asistirás?">
@@ -764,6 +765,7 @@ function Rsvp({ inv }: { inv: PublicInvitationDTO }) {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   className="w-full bg-transparent border border-border focus:border-primary outline-none p-3 rounded-sm resize-none"
+                  suppressHydrationWarning
                 />
               </RsvpField>
               <button

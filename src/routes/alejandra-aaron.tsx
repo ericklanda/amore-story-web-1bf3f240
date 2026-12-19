@@ -630,8 +630,6 @@ function Rsvp() {
     if (submitting) return;
     setSubmitting(true);
     const waUrl = buildWhatsappUrl(form.name.trim(), form.attending, form.message);
-    const waWindow = window.open(waUrl, "_blank", "noopener,noreferrer");
-    if (!waWindow) window.location.href = waUrl;
     try {
       await submit({
         data: {
@@ -642,6 +640,7 @@ function Rsvp() {
         },
       });
       setSubmitted(true);
+      window.location.href = waUrl;
     } catch (err) {
       console.error(err);
       toast.error("No pudimos guardar tu confirmación. Intenta de nuevo.");

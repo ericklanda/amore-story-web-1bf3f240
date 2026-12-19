@@ -798,17 +798,13 @@ function Rsvp() {
     if (submitting) return;
     setSubmitting(true);
 
-    if (WHATSAPP_NUMBER) {
-      const text =
-        `Hola! Confirmo asistencia a los XV de Lucía.\n` +
-        `Nombre: ${form.name}\n` +
-        `Asistencia: ${form.attending === "yes" ? "Sí" : "No"}` +
-        (invite ? `\nLugares reservados: ${invite.guests_allowed}` : "") +
-        (form.message ? `\nMensaje: ${form.message}` : "");
-      const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-      const w = window.open(wa, "_blank", "noopener,noreferrer");
-      if (!w) window.location.href = wa;
-    }
+    const text =
+      `Hola! Confirmo asistencia a los XV de Lucía.\n` +
+      `Nombre: ${form.name}\n` +
+      `Asistencia: ${form.attending === "yes" ? "Sí" : "No"}` +
+      (invite ? `\nLugares reservados: ${invite.guests_allowed}` : "") +
+      (form.message ? `\nMensaje: ${form.message}` : "");
+    const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
     try {
       await submit({
@@ -821,6 +817,7 @@ function Rsvp() {
         },
       });
       setSubmitted(true);
+      if (WHATSAPP_NUMBER) window.location.href = wa;
     } catch (err) {
       console.error(err);
       toast.error("No pudimos guardar tu confirmación. Intenta de nuevo.");

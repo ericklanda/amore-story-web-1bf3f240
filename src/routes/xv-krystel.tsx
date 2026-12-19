@@ -752,8 +752,6 @@ function Rsvp() {
       `Asistencia: ${form.attending === "yes" ? "Sí" : "No"}` +
       (form.message ? `\nMensaje: ${form.message}` : "");
     const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-    const w = window.open(wa, "_blank", "noopener,noreferrer");
-    if (!w) window.location.href = wa;
 
     try {
       await submit({
@@ -766,9 +764,10 @@ function Rsvp() {
         },
       });
       setSubmitted(true);
+      window.location.href = wa;
     } catch (err) {
       console.error(err);
-      toast.error("No pudimos guardar tu confirmación, pero WhatsApp ya se abrió.");
+      toast.error("No pudimos guardar tu confirmación. Intenta de nuevo.");
     } finally {
       setSubmitting(false);
     }
