@@ -14,6 +14,7 @@ import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AlejandraAaronRouteImport } from './routes/alejandra-aaron'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as GabySaulRouteImport } from './routes/gaby-saul'
 import { Route as GiselFernandoRouteImport } from './routes/gisel-fernando'
 import { Route as JulianaSilvaRouteImport } from './routes/juliana-silva'
 import { Route as LuisLeoRouteImport } from './routes/luis-leo'
@@ -58,6 +59,11 @@ const AlejandraAaronRoute = AlejandraAaronRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GabySaulRoute = GabySaulRouteImport.update({
+  id: '/gaby-saul',
+  path: '/gaby-saul',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiselFernandoRoute = GiselFernandoRouteImport.update({
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/$slug': typeof SlugRoute
   '/alejandra-aaron': typeof AlejandraAaronRoute
   '/auth': typeof AuthRoute
+  '/gaby-saul': typeof GabySaulRoute
   '/gisel-fernando': typeof GiselFernandoRoute
   '/juliana-silva': typeof JulianaSilvaRoute
   '/luis-leo': typeof LuisLeoRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/$slug': typeof SlugRoute
   '/alejandra-aaron': typeof AlejandraAaronRoute
   '/auth': typeof AuthRoute
+  '/gaby-saul': typeof GabySaulRoute
   '/gisel-fernando': typeof GiselFernandoRoute
   '/juliana-silva': typeof JulianaSilvaRoute
   '/luis-leo': typeof LuisLeoRoute
@@ -227,6 +235,7 @@ export interface FileRoutesById {
   '/$slug': typeof SlugRoute
   '/alejandra-aaron': typeof AlejandraAaronRoute
   '/auth': typeof AuthRoute
+  '/gaby-saul': typeof GabySaulRoute
   '/gisel-fernando': typeof GiselFernandoRoute
   '/juliana-silva': typeof JulianaSilvaRoute
   '/luis-leo': typeof LuisLeoRoute
@@ -256,6 +265,7 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/alejandra-aaron'
     | '/auth'
+    | '/gaby-saul'
     | '/gisel-fernando'
     | '/juliana-silva'
     | '/luis-leo'
@@ -283,6 +293,7 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/alejandra-aaron'
     | '/auth'
+    | '/gaby-saul'
     | '/gisel-fernando'
     | '/juliana-silva'
     | '/luis-leo'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/alejandra-aaron'
     | '/auth'
+    | '/gaby-saul'
     | '/gisel-fernando'
     | '/juliana-silva'
     | '/luis-leo'
@@ -340,6 +352,7 @@ export interface RootRouteChildren {
   SlugRoute: typeof SlugRoute
   AlejandraAaronRoute: typeof AlejandraAaronRoute
   AuthRoute: typeof AuthRoute
+  GabySaulRoute: typeof GabySaulRoute
   GiselFernandoRoute: typeof GiselFernandoRoute
   JulianaSilvaRoute: typeof JulianaSilvaRoute
   LuisLeoRoute: typeof LuisLeoRoute
@@ -397,6 +410,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gaby-saul': {
+      id: '/gaby-saul'
+      path: '/gaby-saul'
+      fullPath: '/gaby-saul'
+      preLoaderRoute: typeof GabySaulRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gisel-fernando': {
@@ -566,6 +586,7 @@ const rootRouteChildren: RootRouteChildren = {
   SlugRoute: SlugRoute,
   AlejandraAaronRoute: AlejandraAaronRoute,
   AuthRoute: AuthRoute,
+  GabySaulRoute: GabySaulRoute,
   GiselFernandoRoute: GiselFernandoRoute,
   JulianaSilvaRoute: JulianaSilvaRoute,
   LuisLeoRoute: LuisLeoRoute,
