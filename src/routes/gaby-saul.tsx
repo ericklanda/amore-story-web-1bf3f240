@@ -12,6 +12,7 @@ import g62 from "@/assets/gaby-saul/gs-62.jpg.asset.json";
 import g73 from "@/assets/gaby-saul/gs-73.jpg.asset.json";
 import g81 from "@/assets/gaby-saul/gs-81.jpg.asset.json";
 import g108 from "@/assets/gaby-saul/gs-108.jpg.asset.json";
+import g108Principal from "@/assets/gaby-saul/gs-108-principal.jpg.asset.json";
 import g169 from "@/assets/gaby-saul/gs-169.jpg.asset.json";
 import g195 from "@/assets/gaby-saul/gs-195.jpg.asset.json";
 import g202 from "@/assets/gaby-saul/gs-202.jpg.asset.json";
@@ -322,7 +323,7 @@ function Splash({ onEnter }: { onEnter: () => void }) {
           <span className="font-script block text-5xl sm:text-6xl my-1 not-italic" style={{ color: C.orange }}>&</span>
           Saúl
         </h1>
-        <p className="text-white/75 text-xs tracking-[0.25em] uppercase mb-10">Nos casamos · Ciudad Juárez, Chihuahua</p>
+        <p className="text-white/75 text-xs tracking-[0.25em] uppercase mb-10">Ciudad Juárez, Chihuahua</p>
         <p className="font-serif italic text-2xl sm:text-3xl text-white/95 mb-6">Estás invitado</p>
         <button
           onClick={() => {
@@ -344,7 +345,7 @@ function Hero() {
   const slides = [
     { src: g51.url, pos: "center" },
     { src: g35.url, pos: "center" },
-    { src: g364.url, pos: "28% center" },
+    { src: g108Principal.url, pos: "center" },
   ];
   const [idx, setIdx] = useState(0);
   const { days, hours, minutes, seconds } = useCountdown(WEDDING_DATE);
@@ -383,7 +384,7 @@ function Hero() {
         </Reveal>
         <Reveal delay={700}>
           <p className="mt-6 max-w-md font-sans text-xs sm:text-sm tracking-[0.25em] uppercase text-white/85">
-            Nos casamos · Ciudad Juárez, Chihuahua
+            Ciudad Juárez, Chihuahua
           </p>
         </Reveal>
         <Reveal delay={900}>
