@@ -921,10 +921,10 @@ function GiftRegistry() {
         <Reveal>
           <div className="max-w-2xl mx-auto text-center space-y-4 mb-12" style={{ color: C.text }}>
             <p className="font-serif italic text-xl">
-              Nuestra mayor alegría será compartir este día tan especial contigo. Con el corazón lleno de gratitud, agradecemos cada detalle, cada muestra de cariño y cada buen deseo.
+              Nuestra mayor alegría será compartir este día tan especial contigo. Con el corazón lleno de gratitud, agradecemos cada detalle y cada muestra de cariño.
             </p>
             <p className="text-sm" style={{ color: C.muted }}>
-              Si deseas tener algún detalle con nosotros, podrás hacerlo mediante transferencia interbancaria, PayPal o depositando un sobre en el buzón que estará disponible durante la recepción.
+              Si deseas algún detalle con nosotros, puedes hacerlo mediante:
             </p>
           </div>
         </Reveal>
