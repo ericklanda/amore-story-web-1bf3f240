@@ -756,7 +756,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function Rsvp() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [form, setForm] = useState({ name: "", attending: "yes" as "yes" | "no", transport: "no" as "yes" | "no", message: "" });
+  const [form, setForm] = useState({ name: "", attending: "yes" as "yes" | "no", message: "" });
   const [guests, setGuests] = useState(1);
   const [allowed, setAllowed] = useState(2);
   const submit = useServerFn(submitRsvp);
@@ -787,10 +787,9 @@ function Rsvp() {
       `Hola! Confirmo mi asistencia a la boda de Gaby y Saúl.\n` +
       `Nombre: ${form.name.trim()}\n` +
       `Asistencia: ${going ? "Sí" : "No"}` +
-      (going ? `\nPersonas: ${guests}\nTransporte del hotel sede: ${form.transport === "yes" ? "Sí" : "No"}` : "") +
+      (going ? `\nPersonas: ${guests}` : "") +
       (note ? `\nMensaje: ${note}` : "");
     const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-    const stored = [going ? `[Transporte: ${form.transport === "yes" ? "Sí" : "No"}]` : "", note].filter(Boolean).join(" ");
 
     // Abrir WhatsApp solo cuando la confirmación ya quedó guardada.
     try {
@@ -800,7 +799,7 @@ function Rsvp() {
           name: form.name.trim(),
           attending: form.attending,
           guests: going ? guests : 0,
-          message: stored || null,
+          message: note || null,
         },
       });
       setSubmitted(true);
@@ -859,16 +858,6 @@ function Rsvp() {
                       onChange={setGuests}
                       options={Array.from({ length: allowed }, (_, i) => ({ v: i + 1, l: String(i + 1) }))}
                     />
-                  </Field>
-                  <Field label="¿Usarás el transporte del hotel sede?">
-                    <Choice
-                      value={form.transport}
-                      onChange={(v) => setForm({ ...form, transport: v })}
-                      options={[{ v: "yes", l: "Sí" }, { v: "no", l: "No" }]}
-                    />
-                    <p className="text-xs mt-2" style={{ color: C.muted }}>
-                      Cortesía de los novios: del hotel sede a la ceremonia y a la quinta, y de regreso al hotel.
-                    </p>
                   </Field>
                 </>
               )}
