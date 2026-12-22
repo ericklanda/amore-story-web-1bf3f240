@@ -1,7 +1,7 @@
-# Revisión de invitaciones activas
+# Ajustes de Gaby y Saúl
 
-- [x] Identificar las invitaciones de Alice, Gaby y Saúl y las muestras enlazadas desde BLCK Social.
-- [x] Corregir el guardado de confirmaciones para que WhatsApp solo se abra después de un guardado exitoso.
-- [x] Revisar en navegador las invitaciones A/B de Alice, Gaby y Saúl y las muestras activas, en escritorio y móvil.
-- [x] Corregir el ícono del sitio, la advertencia de los campos y la posición de controles en Susana y Alan.
-- [x] Verificar compilación y guardar los cambios.
+- [x] Quitar Nuestra historia y sus dos imágenes, conservando la frase y foto de las manos.
+- [x] Actualizar recepción a las 9:00 pm y ajustar el itinerario.
+- [x] Mover confirmación después del hospedaje.
+- [ ] Reemplazar el formulario por un enlace sencillo: espera el enlace de Google Forms del usuario.
+- [x] Comprobar los cambios en la invitación y guardar.

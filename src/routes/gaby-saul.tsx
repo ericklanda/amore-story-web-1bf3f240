@@ -89,7 +89,7 @@ const CEREMONY = {
 const RECEPTION = {
   label: "Recepción",
   icon: "🥂",
-  time: "8:00 pm",
+  time: "9:00 pm",
   place: "Quinta Mariel Fernanda",
   address: "Calle Durango #102, Col. El Pensamiento, 32575 Juárez, Chih.",
   maps: "https://maps.app.goo.gl/QKW1zVju6rib5vC48",
@@ -250,9 +250,9 @@ function GabySaulInvitation() {
       <EventDetails />
       <DressCode />
       <Timeline />
-      <Rsvp />
       <GiftRegistry />
       <Stay />
+      <Rsvp />
       <SocialWall />
       <Faq />
       <ThankYou />
@@ -450,48 +450,7 @@ function Welcome() {
 
 /* ---------------- HISTORIA ---------------- */
 function Story() {
-  const paragraphs = [
-    "Nuestros caminos ya se habían cruzado, pero fue en noviembre de 2019, entre amigos, música y baile, cuando empezó a escribirse nuestra historia. Descubrimos que compartíamos el gusto por el fútbol y, entre partidos, citas y risas, poco a poco comenzamos a disfrutar más de la compañía del otro.",
-    "Desde entonces, han pasado siete años (y debo decir que han sido los años más felices de mi vida), en los que hemos compartido alegrías, retos, aventuras y sueños. Hemos crecido de la mano, aprendiendo a complementarnos y encontrando en el otro la tranquilidad y la felicidad de un amor que se siente como estar en casa.",
-    "Después de tantas conversaciones imaginando nuestro futuro juntos, hoy, felices y agradecidos con Dios por habernos unido, planeamos nuestra boda y soñamos con todo lo bonito que aún nos queda por vivir.",
-  ];
   return (
-    <>
-      <section className="py-24 md:py-32 px-6" style={{ background: C.sageSoft }}>
-        <div className="max-w-6xl mx-auto">
-          <Reveal>
-            <SectionTitle kicker="Nuestra historia" title="El camino que nos trajo aquí" />
-          </Reveal>
-          <div className="grid md:grid-cols-[5fr_6fr] gap-10 md:gap-16 items-center">
-            <Reveal>
-              <div className="relative max-w-md mx-auto md:max-w-none">
-                <img
-                  src={g169.url}
-                  alt="Gaby y Saúl abrazados"
-                  loading="lazy"
-                  className="w-full aspect-[2/3] object-cover rounded-t-full shadow-xl"
-                  style={{ border: `6px solid ${C.card}` }}
-                />
-                <img
-                  src={g244.url}
-                  alt="Gaby y Saúl sonriendo"
-                  loading="lazy"
-                  className="hidden sm:block absolute -bottom-8 -right-6 w-44 aspect-[3/2] object-cover rounded-sm shadow-xl"
-                  style={{ border: `5px solid ${C.card}` }}
-                />
-              </div>
-            </Reveal>
-            <div className="space-y-5 text-base md:text-lg leading-relaxed" style={{ color: C.text }}>
-              {paragraphs.map((p, i) => (
-                <Reveal key={i} delay={i * 100}>
-                  <p>{p}</p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="relative py-28 md:py-40 px-6 overflow-hidden" style={{ background: C.oliveDeep }}>
         <img src={g239.url} alt="Las manos de Gaby y Saúl al atardecer" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0" style={{ background: "rgba(40,30,20,0.5)" }} />
@@ -501,7 +460,6 @@ function Story() {
           </p>
         </Reveal>
       </section>
-    </>
   );
 }
 
@@ -627,7 +585,7 @@ function Gallery() {
 function EventDetails() {
   const events = [CEREMONY, RECEPTION];
   // 24 abr 2027 18:00 → 25 abr 2027 02:00 (UTC-6)
-  const calendar = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Boda Gaby & Saúl")}&dates=20270425T000000Z/20270425T080000Z&details=${encodeURIComponent("Ceremonia 6:00 pm en Parroquia Todos los Santos. Recepción 8:00 pm en Quinta Mariel Fernanda.")}&location=${encodeURIComponent(`${CEREMONY.place}, ${CEREMONY.address}`)}`;
+  const calendar = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Boda Gaby & Saúl")}&dates=20270425T000000Z/20270425T080000Z&details=${encodeURIComponent(`Ceremonia ${CEREMONY.time} en Parroquia Todos los Santos. Recepción ${RECEPTION.time} en Quinta Mariel Fernanda.`)}&location=${encodeURIComponent(`${CEREMONY.place}, ${CEREMONY.address}`)}`;
 
   return (
     <section className="py-24 md:py-32 px-6" style={{ background: C.olive }}>
@@ -735,9 +693,8 @@ function Timeline() {
     { time: "6:00 pm", title: "Ceremonia", place: "Parroquia Todos los Santos", icon: "⛪" },
     { time: "8:00 pm", title: "Cóctel de bienvenida", place: "Quinta Mariel Fernanda", icon: "🍸" },
     { time: "9:00 pm", title: "Recepción", place: "Quinta Mariel Fernanda", icon: "🥂" },
-    { time: "9:20 pm", title: "Presentación", place: "", icon: "✨" },
     { time: "9:30 pm", title: "Cena", place: "", icon: "🍽️" },
-    { time: "10:15 pm", title: "Brindis y vals", place: "", icon: "💃" },
+    { time: "10:15 pm", title: "Baile", place: "", icon: "💃" },
   ];
   return (
     <section className="py-24 md:py-32 px-6" style={{ background: C.sageSoft }}>
