@@ -965,13 +965,13 @@ function GiftRegistry() {
   );
 }
 
-/* ---------------- HOSPEDAJE Y TRANSPORTE ---------------- */
+/* ---------------- HOSPEDAJE ---------------- */
 function Stay() {
   return (
     <section className="py-24 md:py-32 px-6" style={{ background: C.cream }}>
       <div className="max-w-5xl mx-auto">
         <Reveal>
-          <SectionTitle kicker="Hospedaje y transporte" title="Dónde quedarte" />
+          <SectionTitle kicker="Hospedaje" title="Dónde quedarte" />
         </Reveal>
         <div className="grid md:grid-cols-3 gap-5">
           {HOTELS.map((h, i) => (
@@ -997,15 +997,6 @@ function Stay() {
             </Reveal>
           ))}
         </div>
-        <Reveal delay={200}>
-          <div className="mt-10 rounded-sm p-8 md:p-10 text-center max-w-3xl mx-auto" style={{ background: C.olive }}>
-            <div className="text-4xl mb-3">🚐</div>
-            <h3 className="font-serif italic text-2xl md:text-3xl text-white mb-3">Transporte cortesía de los novios</h3>
-            <p className="text-white/85">
-              El servicio de transporte del hotel sede a la ceremonia religiosa y a la quinta, así como el regreso al hotel al finalizar la recepción, será cortesía de los novios. Indícanos si lo usarás al confirmar tu asistencia.
-            </p>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
