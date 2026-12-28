@@ -780,10 +780,10 @@ function GiftRegistry() {
         <Reveal>
           <div className="max-w-2xl mx-auto text-center space-y-4 mb-12" style={{ color: C.text }}>
             <p className="font-serif italic text-xl">
-              Nuestra mayor alegría será compartir este día tan especial contigo. Con el corazón lleno de gratitud, agradecemos cada detalle y cada muestra de cariño.
+              Nuestra mayor alegría será compartir este día tan especial contigo. Con el corazón lleno de gratitud, agradecemos cada detalle y muestra de cariño.
             </p>
             <p className="text-sm" style={{ color: C.muted }}>
-              Si deseas algún detalle con nosotros, puedes hacerlo mediante:
+              Si deseas tener algún detalle con nosotros, puedes hacerlo mediante:
             </p>
           </div>
         </Reveal>
@@ -897,7 +897,6 @@ function Faq() {
     { q: "¿Qué pasa si confirmé mi asistencia y ya no puedo acudir?", a: "Los imprevistos son parte de la vida. Si sus planes cambian, les agradeceremos mucho que nos avisen con anticipación." },
     { q: "¿Hay estacionamiento?", a: "¡Claro! El lugar de nuestra recepción cuenta con un amplio estacionamiento." },
     { q: "¿La celebración será al aire libre?", a: "¡Así es! Celebraremos en un hermoso jardín, rodeados de naturaleza y bajo las estrellas. Les recomendamos llevar calzado cómodo y, en caso de ser necesario, algo ligero para abrigarse si refresca durante la noche." },
-    { q: "¿Habrá servicio de transporte?", a: "¡Por supuesto! Para su comodidad, el servicio de transporte del hotel sede a la ceremonia religiosa y a la quinta, así como el regreso al hotel al finalizar la recepción, será cortesía de los novios. Les pedimos que nos indiquen si desean hacer uso de este servicio al confirmar su asistencia." },
   ];
   const [open, setOpen] = useState<number | null>(0);
   return (
