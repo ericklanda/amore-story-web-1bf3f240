@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import useEmblaCarousel from "embla-carousel-react";
 import { toast } from "sonner";
-import { submitRsvp } from "@/lib/rsvp.functions";
-import { lookupInvitationSendByToken } from "@/lib/invitation-sends.functions";
 import g6 from "@/assets/gaby-saul/gs-6.jpg.asset.json";
 import g35 from "@/assets/gaby-saul/gs-35.jpg.asset.json";
 import g51 from "@/assets/gaby-saul/gs-51.jpg.asset.json";
@@ -55,8 +52,6 @@ export const Route = createFileRoute("/gaby-saul")({
 /* 24 de abril de 2027, 6:00 pm en Ciudad Juárez (UTC-6 en esa fecha) */
 const WEDDING_DATE = new Date("2027-04-24T18:00:00-06:00");
 const HASHTAG = "#GabyYSaul2027";
-const WHATSAPP_NUMBER = "5216565570981";
-const WHATSAPP_DISPLAY = "656 557 0981";
 const YOUTUBE_SONG_ID = "GxldQ9eX2wo";
 const RSVP_DEADLINE = "24 de marzo de 2027";
 const CLABE = "014116606358562176";
@@ -725,93 +720,9 @@ function Timeline() {
 }
 
 /* ---------------- RSVP ---------------- */
-function Choice<T extends string | number>({ value, options, onChange }: { value: T; options: { v: T; l: string }[]; onChange: (v: T) => void }) {
-  return (
-    <div className="flex gap-3">
-      {options.map((o) => (
-        <button
-          type="button"
-          key={String(o.v)}
-          aria-pressed={value === o.v}
-          onClick={() => onChange(o.v)}
-          className="flex-1 py-3 rounded-sm text-sm tracking-wider uppercase border transition-colors"
-          style={value === o.v ? { background: C.olive, color: "#fff", borderColor: C.olive } : { borderColor: C.border, color: C.muted }}
-        >
-          {o.l}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <div className="text-[11px] tracking-[0.3em] uppercase mb-2" style={{ color: C.coral }}>{label}</div>
-      {children}
-    </div>
-  );
-}
+const RSVP_FORM_URL = "https://bit.ly/GabyYSaul-RSVP";
 
 function Rsvp() {
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [form, setForm] = useState({ name: "", attending: "yes" as "yes" | "no", message: "" });
-  const [guests, setGuests] = useState(1);
-  const [allowed, setAllowed] = useState(2);
-  const submit = useServerFn(submitRsvp);
-  const lookup = useServerFn(lookupInvitationSendByToken);
-
-  useEffect(() => {
-    const token = new URLSearchParams(window.location.search).get("i");
-    if (!token) return;
-    lookup({ data: { token } })
-      .then((res) => {
-        const row = res?.row;
-        if (!row) return;
-        const n = Math.min(10, Math.max(1, row.guests_allowed));
-        setAllowed(n);
-        setGuests(n);
-        if (row.guest_name) setForm((f) => (f.name ? f : { ...f, name: row.guest_name ?? "" }));
-      })
-      .catch(() => {});
-  }, [lookup]);
-
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (submitting) return;
-    setSubmitting(true);
-    const going = form.attending === "yes";
-    const note = form.message.trim();
-    const text =
-      `Hola! Confirmo mi asistencia a la boda de Gaby y Saúl.\n` +
-      `Nombre: ${form.name.trim()}\n` +
-      `Asistencia: ${going ? "Sí" : "No"}` +
-      (going ? `\nPersonas: ${guests}` : "") +
-      (note ? `\nMensaje: ${note}` : "");
-    const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-
-    // Abrir WhatsApp solo cuando la confirmación ya quedó guardada.
-    try {
-      await submit({
-        data: {
-          invitation_slug: "gaby-saul",
-          name: form.name.trim(),
-          attending: form.attending,
-          guests: going ? guests : 0,
-          message: note || null,
-        },
-      });
-      setSubmitted(true);
-      window.location.href = wa;
-    } catch (err) {
-      console.error(err);
-      toast.error("No pudimos guardar tu confirmación. Intenta de nuevo.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   return (
     <section id="confirmar" className="py-24 md:py-32 px-6" style={{ background: C.cream }}>
       <div className="max-w-2xl mx-auto">
@@ -823,68 +734,24 @@ function Rsvp() {
             Les agradeceremos que confirmen su asistencia a más tardar el <strong style={{ color: C.burgundy }}>{RSVP_DEADLINE}</strong>.
           </p>
         </Reveal>
-
-        {submitted ? (
-          <div className="text-center rounded-sm p-10 shadow-md" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-            <div className="text-5xl mb-4">💌</div>
-            <h3 className="font-serif italic text-3xl mb-3" style={{ color: C.olive }}>¡Gracias, {form.name || "amig@"}!</h3>
-            <p style={{ color: C.muted }}>Hemos recibido tu confirmación. Será un honor celebrar contigo.</p>
+        <Reveal>
+          <div className="rounded-sm p-10 md:p-14 shadow-md text-center" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+            <div className="text-5xl mb-5">💌</div>
+            <h3 className="font-serif italic text-3xl mb-3" style={{ color: C.olive }}>Confirma tu asistencia</h3>
+            <p className="mb-8" style={{ color: C.muted }}>
+              Solo toma un minuto: abre el formulario y cuéntanos si nos acompañarás.
+            </p>
+            <a
+              href={RSVP_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block w-full sm:w-auto px-12 py-4 text-white tracking-[0.2em] uppercase text-xs rounded-full hover:opacity-90 transition-opacity"
+              style={{ background: C.burgundy }}
+            >
+              Confirmar asistencia
+            </a>
           </div>
-        ) : (
-          <Reveal>
-            <form onSubmit={onSubmit} className="rounded-sm p-7 md:p-10 shadow-md space-y-6" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-              <Field label="Nombre completo">
-                <input
-                  required
-                  maxLength={120}
-                  aria-label="Nombre completo"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full border-b border-[#D5D8BC] bg-transparent text-[#3B4229] outline-hidden py-2 focus:border-[#4D5935]"
-                />
-              </Field>
-              <Field label="¿Asistirás?">
-                <Choice
-                  value={form.attending}
-                  onChange={(v) => setForm({ ...form, attending: v })}
-                  options={[{ v: "yes", l: "Sí, asistiré" }, { v: "no", l: "No puedo" }]}
-                />
-              </Field>
-              {form.attending === "yes" && (
-                <>
-                  <Field label="Número de personas">
-                    <Choice
-                      value={guests}
-                      onChange={setGuests}
-                      options={Array.from({ length: allowed }, (_, i) => ({ v: i + 1, l: String(i + 1) }))}
-                    />
-                  </Field>
-                </>
-              )}
-              <Field label="Mensaje para los novios">
-                <textarea
-                  rows={3}
-                  maxLength={400}
-                  aria-label="Mensaje para los novios"
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full border border-[#D5D8BC] bg-transparent text-[#3B4229] outline-hidden p-3 rounded-sm resize-none focus:border-[#4D5935]"
-                />
-              </Field>
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-4 text-white tracking-[0.2em] uppercase text-xs rounded-full hover:opacity-90 transition-opacity disabled:opacity-60"
-                style={{ background: C.burgundy }}
-              >
-                {submitting ? "Enviando..." : "Enviar confirmación"}
-              </button>
-              <p className="text-center text-xs" style={{ color: C.muted }}>
-                Al enviar se abrirá WhatsApp ({WHATSAPP_DISPLAY}) con tu confirmación.
-              </p>
-            </form>
-          </Reveal>
-        )}
+        </Reveal>
       </div>
     </section>
   );
