@@ -92,12 +92,15 @@ const RECEPTION = {
 
 const mapsSearch = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
-const HOTELS = [
+type Hotel = { tag: string; name: string; address: string; phone: string; convenio?: string };
+
+const HOTELS: Hotel[] = [
   {
     tag: "Hotel sede",
     name: "Four Points by Sheraton Ciudad Juárez",
     address: "Avenida Del Charro, Partido Díaz 215-2, 32349 Juárez, Chih.",
     phone: "+52 656 692 1900",
+    convenio: "https://bit.ly/LinkConvenioFourPoints",
   },
   {
     tag: "Otra buena opción",
@@ -840,6 +843,17 @@ function Stay() {
                 <h3 className="font-serif text-2xl mb-3" style={{ color: C.olive }}>{h.name}</h3>
                 <p className="text-sm mb-3 flex-1" style={{ color: C.muted }}>{h.address}</p>
                 <a href={`tel:${h.phone.replace(/\s/g, "")}`} className="text-sm mb-4 tabular-nums" style={{ color: C.text }}>{h.phone}</a>
+                {h.convenio && (
+                  <a
+                    href={h.convenio}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-center py-3 mb-4 text-white tracking-[0.2em] uppercase text-[11px] rounded-full hover:opacity-90 transition-opacity"
+                    style={{ background: C.burgundy }}
+                  >
+                    Reservar con convenio
+                  </a>
+                )}
                 <a
                   href={mapsSearch(`${h.name}, ${h.address}`)}
                   target="_blank"
